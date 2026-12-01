@@ -68,8 +68,8 @@ export const projects = [
   {
     title: 'Rivora',
     description:
-      'Plataforma de finanzas personales para pasar de registrar gastos a planificar con intención.',
-    tags: ['React', 'TypeScript', 'Convex'],
+      'Servidor MCP para registrar ingresos y gastos y consultar tus finanzas personales desde el chat.',
+    tags: ['MCP', 'TypeScript', 'Convex'],
     href: '/work/rivora/',
     art: 'Rivora.',
     tone: 'primary-container',

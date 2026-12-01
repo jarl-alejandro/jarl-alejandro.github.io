@@ -1,45 +1,311 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+const sections = [
+  { id: 'objetivo', label: 'Objetivo' },
+  { id: 'arquitectura', label: 'Arquitectura' },
+  { id: 'flujo', label: 'Cómo funciona' },
+  { id: 'reglas', label: 'Reglas del sistema' },
+];
 ---
 
 <ArticleLayout
-  title="Rivora. Tu dinero, con dirección."
-  description="Una plataforma de finanzas personales para dar intención a cada decisión financiera."
-  kicker="Proyecto personal · Fintech"
-  lead="Una plataforma personal para pasar de registrar gastos a planificar con intención."
-  tags={['React', 'TypeScript', 'TanStack', 'Convex', 'Auth0']}
+  title="Rivora"
+  description="Caso de estudio de Rivora, un servidor MCP para registrar y consultar finanzas personales desde una conversación."
+  kicker="Caso de estudio · Finanzas personales"
+  lead="Registra lo que gastas y consulta adónde va tu dinero desde el mismo chat."
+  tags={['MCP', 'TypeScript', 'Vercel Functions', 'Auth0', 'Convex']}
   back={{ href: '/#proyectos', label: 'Volver a proyectos' }}
   cta={{ href: '/#contacto', label: 'Hablemos del proyecto' }}
 >
-  <h2><span>01</span>El problema</h2>
-  <p>
-    Conocer los ingresos no siempre significa saber cuánto se puede gastar. Los
-    compromisos, las categorías de presupuesto y las metas de ahorro necesitan
-    convivir en una visión comprensible.
-  </p>
-  <h2><span>02</span>La solución</h2>
-  <p>
-    Rivora reúne presupuesto, movimientos y metas de ahorro. La intención es que
-    cada ingreso tenga un propósito y que registrar un gasto ayude a entender su
-    efecto en el plan mensual.
-  </p>
-  <h2><span>03</span>Las piezas</h2>
-  <p>
-    La interfaz usa React y TypeScript con TanStack. Convex soporta los datos y
-    las funciones de backend, mientras que Auth0 gestiona la autenticación. El
-    despliegue del frontend se ha trabajado con Vercel.
-  </p>
-  <h2><span>04</span>Lo construido</h2>
-  <p>
-    El proyecto incluye creación de categorías de presupuesto, registro de
-    aportes y creación de metas de ahorro con nombre y monto objetivo. Son
-    flujos pensados para que el usuario pueda empezar desde cero, no solo
-    recorrer un dashboard ya poblado.
-  </p>
-  <h2><span>05</span>Lo aprendido</h2>
-  <p>
-    Una interfaz no está completa si el estado vacío no ofrece el siguiente
-    paso. En Rivora, asegurar que se pueda crear la primera categoría y la
-    primera meta fue tan importante como mostrar los datos existentes.
-  </p>
+  <nav class="contents" aria-label="En esta página">
+    {sections.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+  </nav>
+
+  <section aria-labelledby="objetivo">
+    <h2 id="objetivo">Del gasto cotidiano al registro</h2>
+    <p>
+      Cuantos más pasos requiere anotar un gasto, más fácil es dejarlo para
+      después. Rivora parte de una idea simple. Si puedes decir «Gasté 30
+      dólares en un curso», esa frase puede convertirse en un movimiento con
+      fecha, categoría e importe.
+    </p>
+    <p>
+      Su objetivo es facilitar el hábito de registrar ingresos y gastos y usar
+      ese historial para responder preguntas como «¿Cuánto gasté en estudios
+      este mes?». El chat interpreta la solicitud y Rivora guarda los
+      movimientos y calcula los reportes.
+    </p>
+  </section>
+
+  <section aria-labelledby="arquitectura">
+    <h2 id="arquitectura">La arquitectura de Rivora</h2>
+    <p>
+      Model Context Protocol (MCP) permite que un chat compatible descubra e
+      invoque herramientas de Rivora mediante entradas y respuestas
+      estructuradas. Así, el mismo servidor puede atender a distintos clientes
+      compatibles con su flujo de autorización.
+    </p>
+    <figure class="architecture">
+      <figcaption>Recorrido de una solicitud</figcaption>
+      <ol class="request-path">
+        <li>
+          <strong>Cliente de chat</strong>
+          <small>Interpreta la solicitud y elige la herramienta.</small>
+        </li>
+        <li>
+          <strong>MCP en Vercel</strong>
+          <small
+            >Recibe la llamada, valida los argumentos e invoca el backend.</small
+          >
+        </li>
+        <li>
+          <strong>Convex</strong>
+          <small
+            >Aplica las reglas, guarda los datos y calcula los reportes.</small
+          >
+        </li>
+      </ol>
+      <div class="identity">
+        <strong>Auth0</strong>
+        <small
+          >Autentica al usuario y emite los tokens para el MCP y Convex.</small
+        >
+      </div>
+    </figure>
+    <p>
+      El servidor está escrito en TypeScript y se ejecuta en Node.js. Su ruta
+      <code>/mcp</code> usa Streamable HTTP. Al recibir una llamada, el servidor verifica
+      el token de Auth0 y lo intercambia por otro destinado a Convex mediante <em
+        >On-Behalf-Of Token Exchange</em
+      >. Convex conserva la identidad del usuario en ese segundo salto y
+      comprueba permisos y titularidad al acceder a los datos.
+    </p>
+  </section>
+
+  <section aria-labelledby="flujo">
+    <h2 id="flujo">Así se registra un gasto</h2>
+    <figure class="example">
+      <figcaption>Ejemplo con la categoría Estudios ya creada</figcaption>
+      <blockquote>«Hoy gasté 30 dólares en un curso».</blockquote>
+      <ol class="steps">
+        <li>
+          <strong>Consultar categorías.</strong> El chat busca una categoría de egresos
+          con <code>list_categories</code> y obtiene la fecha local de Guayaquil.
+        </li>
+        <li>
+          <strong>Registrar el movimiento.</strong> El chat llama a
+          <code>record_expense</code> con 3000 centavos, la categoría Estudios, una
+          descripción y un identificador de solicitud.
+        </li>
+        <li>
+          <strong>Responder con el resultado.</strong> Convex valida y guarda el gasto.
+          El chat confirma el registro cuando la herramienta devuelve un resultado
+          de éxito.
+        </li>
+      </ol>
+    </figure>
+    <p>
+      Si la categoría propuesta aún no existe, Rivora devuelve una operación
+      pendiente. Con tu confirmación, Convex crea la categoría y el gasto en la
+      misma transacción.
+    </p>
+    <p>
+      Para «¿Cuánto gasté en estudios este mes?», el chat convierte el período
+      en fechas concretas y usa <code>get_report</code>. Convex suma los
+      movimientos del rango completo, con el filtro de categoría aplicado.
+    </p>
+  </section>
+
+  <section aria-labelledby="reglas">
+    <h2 id="reglas">Reglas que hacen confiable el registro</h2>
+    <dl class="rules">
+      <div>
+        <dt>Importes exactos</dt>
+        <dd>
+          Los montos se guardan como centavos enteros en USD y los totales se
+          calculan en el backend.
+        </dd>
+      </div>
+      <div>
+        <dt>Reintentos sin duplicados</dt>
+        <dd>
+          Reutilizar el identificador de la misma solicitud permite reintentar
+          un registro sin crear otro movimiento.
+        </dd>
+      </div>
+      <div>
+        <dt>Confirmación de cambios</dt>
+        <dd>
+          Las correcciones y eliminaciones se aplican después de confirmar la
+          propuesta. Un movimiento eliminado se conserva en los datos internos y
+          se excluye de listados y reportes.
+        </dd>
+      </div>
+      <div>
+        <dt>Historial y totales</dt>
+        <dd>
+          El historial se consulta por páginas. Los reportes abarcan todo el
+          rango filtrado y pueden mostrar ingresos, egresos y su diferencia para
+          el período.
+        </dd>
+      </div>
+    </dl>
+  </section>
 </ArticleLayout>
+
+<style>
+  .contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-surface-border);
+  }
+
+  .contents a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-outline);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .contents a:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .architecture,
+  .example {
+    margin: var(--space-5) 0 0;
+    padding: clamp(16px, 4vw, 32px);
+    border-radius: var(--radius-lg);
+  }
+
+  .architecture {
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+
+  figcaption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .architecture figcaption {
+    color: var(--color-inverse-accent);
+  }
+
+  .request-path {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+    padding: 0;
+    margin: var(--space-4) 0;
+    list-style: none;
+  }
+
+  .request-path li {
+    position: relative;
+    padding: var(--space-4);
+    border: 1px solid var(--color-outline-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .request-path li + li::before {
+    content: '' / '';
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    width: 10px;
+    height: 10px;
+    border: solid var(--color-inverse-accent);
+    border-width: 2px 2px 0 0;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .architecture small {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--color-on-inverse-variant);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .identity {
+    padding: var(--space-4) 0 0;
+    border-top: 1px solid var(--color-outline-strong);
+  }
+
+  .example {
+    background: var(--color-primary-soft);
+    color: var(--color-on-primary-container);
+  }
+
+  blockquote {
+    margin: var(--space-4) 0 var(--space-5);
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-3);
+    padding-inline-start: var(--space-5);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .steps li::marker {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-5) 0 0;
+  }
+
+  .rules div {
+    padding: var(--space-5);
+    border: 1px solid var(--color-surface-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  dt {
+    font-weight: 750;
+  }
+
+  dd {
+    margin: var(--space-2) 0 0;
+    color: var(--color-on-surface-variant);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 620px) {
+    .request-path,
+    .rules {
+      grid-template-columns: 1fr;
+    }
+
+    .request-path li + li::before {
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%) rotate(135deg);
+    }
+  }
+</style>
