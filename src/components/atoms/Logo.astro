@@ -1,0 +1,49 @@
+---
+/** Átomo: monograma sobre una forma de 4 lóbulos. */
+import Shape from './Shape.astro';
+import { profile } from '../../data/profile';
+
+interface Props {
+  size?: number;
+}
+const { size = 44 } = Astro.props;
+---
+
+<span class="logo" style={`--size:${size}px`}>
+  <Shape
+    lobes={4}
+    amplitude={0.08}
+    color="var(--color-primary)"
+    class="logo__shape"
+  />
+  <span class="logo__text">{profile.initials}</span>
+</span>
+
+<style>
+  .logo {
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo :global(.logo__shape) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s var(--ease-emphasized);
+  }
+  :global(a:hover) > .logo :global(.logo__shape) {
+    transform: rotate(45deg);
+  }
+  .logo__text {
+    position: relative;
+    color: var(--color-on-primary);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+</style>

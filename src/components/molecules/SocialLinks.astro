@@ -1,0 +1,43 @@
+---
+/** Molécula: botones a redes profesionales. */
+import Button from '../atoms/Button.astro';
+import { profile } from '../../data/profile';
+---
+
+<div class="social">
+  {
+    profile.linkedin && (
+      <Button
+        href={profile.linkedin}
+        variant="inverse"
+        icon="linkedin"
+        iconPosition="start"
+        external
+      >
+        LinkedIn
+      </Button>
+    )
+  }
+  {
+    profile.github && (
+      <Button
+        href={profile.github}
+        variant="primary"
+        icon="github"
+        iconPosition="start"
+        external
+      >
+        GitHub
+      </Button>
+    )
+  }
+</div>
+
+<style>
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>

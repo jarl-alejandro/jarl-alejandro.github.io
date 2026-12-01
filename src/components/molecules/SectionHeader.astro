@@ -1,0 +1,53 @@
+---
+/** Molécula: rótulo + título de sección, con una acción opcional (slot "action"). */
+import Eyebrow from '../atoms/Eyebrow.astro';
+import Heading from '../atoms/Heading.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  id?: string;
+  tone?: 'primary' | 'inverse' | 'inherit';
+  align?: 'start' | 'center';
+  size?: 'h2' | 'display';
+}
+
+const {
+  eyebrow,
+  title,
+  id,
+  tone = 'primary',
+  align = 'start',
+  size = 'h2',
+} = Astro.props;
+---
+
+<div class:list={['section-header', `section-header--${align}`]}>
+  <div class="section-header__text">
+    <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+    <Heading level={2} size={size} id={id}>{title}</Heading>
+  </div>
+  {Astro.slots.has('action') && <slot name="action" />}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-4);
+  }
+  .section-header__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .section-header--center {
+    justify-content: center;
+    text-align: center;
+  }
+  .section-header--center .section-header__text {
+    align-items: center;
+  }
+</style>

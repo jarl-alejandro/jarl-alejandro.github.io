@@ -1,0 +1,29 @@
+---
+/** Organismo: pie de página. */
+import { profile } from '../../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© {year} {profile.name}</span>
+    <span class="footer__mono">Hecho en {profile.location}</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: 0 var(--gutter) 40px;
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    color: var(--color-on-surface-variant);
+    font-size: var(--text-sm);
+  }
+  .footer__mono {
+    font-family: var(--font-mono);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+/** Átomo: títulos con la escala tipográfica expresiva (Roboto Flex ancho). */
+interface Props {
+  level?: 1 | 2 | 3;
+  size?: 'display' | 'h1' | 'h2' | 'h3' | 'h4';
+  id?: string;
+}
+
+const { level = 2, size, id } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
+const scale = size ?? (`h${level}` as const);
+---
+
+<Tag id={id} class:list={['heading', `heading--${scale}`]}><slot /></Tag>
+
+<style>
+  .heading {
+    margin: 0;
+    font-weight: 700;
+  }
+  .heading--h1 {
+    font-size: var(--text-h1);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -2px;
+    font-stretch: 120%;
+  }
+  .heading--display {
+    font-size: var(--text-display);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    font-stretch: 120%;
+  }
+  .heading--h2 {
+    font-size: var(--text-h2);
+    line-height: 1.05;
+    font-weight: 750;
+    letter-spacing: -1px;
+    font-stretch: 115%;
+  }
+  .heading--h3 {
+    font-size: var(--text-h3);
+    line-height: 1.15;
+  }
+  .heading--h4 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+</style>

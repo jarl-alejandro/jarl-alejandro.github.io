@@ -1,0 +1,79 @@
+---
+/** Molécula: tarjeta con icono, título y descripción. Forma y tono configurables. */
+import Icon, { type IconName } from '../atoms/Icon.astro';
+import Heading from '../atoms/Heading.astro';
+
+export type CardTone = 'surface' | 'primary-container' | 'primary' | 'inverse';
+export type CardShape = 'round' | 'leaf-start' | 'leaf-end' | 'corner';
+
+interface Props {
+  icon?: IconName;
+  title: string;
+  description: string;
+  tone?: CardTone;
+  shape?: CardShape;
+}
+
+const {
+  icon,
+  title,
+  description,
+  tone = 'surface',
+  shape = 'round',
+} = Astro.props;
+---
+
+<article class:list={['card', `card--${tone}`, `card--${shape}`, 'reveal']}>
+  {icon && <Icon name={icon} size={40} strokeWidth={1.8} />}
+  <Heading level={3}>{title}</Heading>
+  <p>{description}</p>
+</article>
+
+<style>
+  .card {
+    min-width: 0;
+    padding: var(--space-7);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-radius: var(--radius-2xl);
+    transition: border-radius var(--duration-medium) var(--ease-emphasized);
+  }
+  .card:hover {
+    border-radius: var(--radius-lg);
+  }
+  .card p {
+    font-size: var(--text-md);
+    line-height: 1.6;
+  }
+  .card--leaf-start {
+    border-bottom-left-radius: var(--radius-sm);
+  }
+  .card--leaf-end {
+    border-top-left-radius: var(--radius-sm);
+  }
+  .card--corner {
+    border-top-right-radius: var(--radius-sm);
+  }
+  .card--surface {
+    background: var(--color-surface-container);
+  }
+  .card--surface svg {
+    color: var(--color-primary);
+  }
+  .card--surface p {
+    color: var(--color-on-surface-variant);
+  }
+  .card--primary-container {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  .card--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .card--inverse {
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+</style>

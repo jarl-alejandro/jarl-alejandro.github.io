@@ -1,0 +1,53 @@
+---
+/** Molécula: tarjeta destacada oscura que ocupa toda la fila. */
+import Eyebrow from '../atoms/Eyebrow.astro';
+import Heading from '../atoms/Heading.astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  description: string;
+}
+const { kicker, title, description } = Astro.props;
+---
+
+<article class="highlight reveal">
+  <Eyebrow tone="inverse">{kicker}</Eyebrow>
+  <div class="highlight__body">
+    <Heading level={3} size="h2">{title}</Heading>
+    <p>{description}</p>
+  </div>
+</article>
+
+<style>
+  .highlight {
+    min-width: 0;
+    min-height: 260px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-radius: var(--radius-2xl);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+  .highlight__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 880px;
+  }
+  .highlight :global(.heading) {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.1;
+    letter-spacing: 0;
+    font-stretch: 100%;
+    font-weight: 700;
+  }
+  .highlight p {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--color-on-inverse-variant);
+  }
+</style>

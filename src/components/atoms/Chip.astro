@@ -1,0 +1,87 @@
+---
+/** Átomo: chip informativo (estado, ubicación, tecnología). */
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props {
+  variant?: 'tonal' | 'outline' | 'surface' | 'inverse' | 'primary' | 'dashed';
+  size?: 'sm' | 'lg';
+  shape?: 'pill' | 'rounded';
+  icon?: IconName;
+  dot?: boolean;
+  as?: 'span' | 'li';
+}
+
+const {
+  variant = 'tonal',
+  size = 'sm',
+  shape = 'rounded',
+  icon,
+  dot = false,
+  as: Tag = 'span',
+} = Astro.props;
+---
+
+<Tag
+  class:list={['chip', `chip--${variant}`, `chip--${size}`, `chip--${shape}`]}
+>
+  {dot && <span class="chip__dot" aria-hidden="true" />}
+  {icon && <Icon name={icon} size={16} />}
+  <slot />
+</Tag>
+
+<style>
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .chip--sm {
+    padding: 8px 16px;
+    font-size: var(--text-sm);
+  }
+  .chip--lg {
+    padding: 14px 24px;
+    font-size: var(--text-lg);
+  }
+  .chip--rounded {
+    border-radius: var(--radius-sm);
+  }
+  .chip--pill {
+    border-radius: var(--radius-full);
+  }
+  .chip--lg.chip--rounded {
+    border-radius: var(--radius-md);
+  }
+  .chip--tonal {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  .chip--outline {
+    border: 1px solid var(--color-outline);
+    color: var(--color-on-surface-variant);
+    font-weight: 500;
+  }
+  .chip--surface {
+    background: var(--color-surface);
+  }
+  .chip--inverse {
+    background: var(--color-inverse);
+    color: var(--color-inverse-accent);
+  }
+  .chip--primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .chip--dashed {
+    border: 1.5px dashed var(--color-outline-strong);
+    color: var(--color-on-surface-variant);
+    font-weight: 500;
+  }
+  .chip__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+/** Molécula: fila de nota del blog sobre fondo oscuro. */
+import Icon from '../atoms/Icon.astro';
+import Eyebrow from '../atoms/Eyebrow.astro';
+
+interface Props {
+  href: string;
+  category: string;
+  title: string;
+  excerpt: string;
+}
+const { href, category, title, excerpt } = Astro.props;
+---
+
+<li class="note">
+  <a href={href}>
+    <div class="note__text">
+      <Eyebrow tone="inverse">{category}</Eyebrow>
+      <h3>{title}</h3>
+      <p>{excerpt}</p>
+    </div>
+    <span class="note__arrow"><Icon name="arrow-up-right" size={22} /></span>
+  </a>
+</li>
+
+<style>
+  .note {
+    border-top: 1px solid #ffffff1f;
+  }
+  .note a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
+    color: inherit;
+    text-decoration: none;
+    transition: padding var(--duration-medium) var(--ease-emphasized);
+  }
+  .note a:hover {
+    padding-left: var(--space-3);
+  }
+  .note__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .note h3 {
+    font-size: clamp(20px, 2.2vw, 26px);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .note p {
+    font-size: var(--text-md);
+    line-height: 1.5;
+    color: var(--color-on-inverse-variant);
+  }
+  .note__arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff14;
+    color: var(--color-inverse-accent);
+    transition:
+      background var(--duration-short),
+      border-radius var(--duration-medium) var(--ease-emphasized);
+  }
+  .note a:hover .note__arrow {
+    background: var(--color-inverse-accent);
+    color: var(--color-on-primary-container);
+    border-radius: var(--radius-md);
+  }
+</style>

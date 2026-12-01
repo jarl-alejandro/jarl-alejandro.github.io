@@ -1,0 +1,45 @@
+---
+/** Plantilla base: <head>, cabecera, contenido y pie. */
+import '@fontsource-variable/roboto-flex/standard.css';
+import '@fontsource/roboto-mono/400.css';
+import '@fontsource/roboto-mono/500.css';
+import '../styles/global.css';
+import SiteHeader from '../components/organisms/SiteHeader.astro';
+import SiteFooter from '../components/organisms/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Alejandro Rivas — Ingeniero de software full stack',
+  description = 'Ingeniero full stack con Java Spring Boot y Angular. Microservicios resilientes, interfaces cuidadas y camino a AI Engineer.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f9ee" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

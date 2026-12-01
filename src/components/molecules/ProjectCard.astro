@@ -1,0 +1,152 @@
+---
+/** Molécula: tarjeta de proyecto con portada, título, descripción y etiquetas. */
+import Heading from '../atoms/Heading.astro';
+import Icon from '../atoms/Icon.astro';
+import Tag from '../atoms/Tag.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  tags: readonly string[];
+  href: string;
+  art: string;
+  tone?: 'primary-container' | 'inverse' | 'primary';
+  shape?: 'round' | 'notch-start' | 'notch-end';
+}
+
+const {
+  title,
+  description,
+  tags,
+  href,
+  art,
+  tone = 'primary-container',
+  shape = 'round',
+} = Astro.props;
+---
+
+<article class="project reveal">
+  <div
+    class:list={[
+      'project__art',
+      `project__art--${tone}`,
+      `project__art--${shape}`,
+    ]}
+    aria-hidden="true"
+  >
+    {art}
+  </div>
+  <div class="project__body">
+    <div class="project__title">
+      <Heading level={3} size="h4">
+        <a href={href}>{title}</a>
+      </Heading>
+      <Icon name="arrow-up-right" size={22} />
+    </div>
+    <p>{description}</p>
+    <div class="project__tags">
+      {tags.map((tag) => <Tag>{tag}</Tag>)}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project {
+    position: relative;
+    min-width: 0;
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-surface-border);
+    background: var(--color-surface);
+    transition:
+      transform var(--duration-medium) var(--ease-emphasized),
+      box-shadow var(--duration-medium);
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px #1b1c1555;
+  }
+  .project__art {
+    height: 200px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -1px;
+    transition: border-radius var(--duration-medium) var(--ease-emphasized);
+  }
+  .project:hover .project__art {
+    border-radius: 80px;
+  }
+  .project__art--primary-container {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  .project__art--inverse {
+    background: var(--color-inverse);
+    color: var(--color-inverse-accent);
+  }
+  .project__art--primary {
+    background: var(--color-primary);
+    color: var(--color-primary-soft);
+  }
+  .project__art--notch-end {
+    border-bottom-right-radius: 80px;
+  }
+  .project__art--notch-start {
+    border-top-left-radius: 80px;
+  }
+  .project__body {
+    padding: var(--space-1) var(--space-4) 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .project__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .project__title svg {
+    color: var(--color-primary);
+    transition: transform var(--duration-short);
+  }
+  .project:hover .project__title svg {
+    transform: translate(3px, -3px);
+  }
+  /* Toda la tarjeta es clicable sin anidar contenido en el enlace */
+  .project__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .project__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .project__title a:focus-visible {
+    outline: none;
+  }
+  .project:has(a:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+  .project p {
+    font-size: var(--text-md);
+    line-height: 1.6;
+    color: var(--color-on-surface-variant);
+  }
+  .project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+/** Molécula: forma "cookie" + foto (o iniciales) + insignia de terminal. */
+import Shape from '../atoms/Shape.astro';
+import { profile } from '../../data/profile';
+---
+
+<div class="portrait">
+  <Shape lobes={9} amplitude={0.055} class="portrait__shape" />
+  <div class="portrait__photo">
+    {
+      profile.photo ? (
+        <img src={profile.photo} alt={`Foto de ${profile.name}`} />
+      ) : (
+        <span aria-hidden="true">{profile.initials}</span>
+      )
+    }
+  </div>
+  <div class="portrait__badge" aria-label="Estado actual: aprendiendo IA">
+    <div>{profile.status[0]}</div>
+    <div class="portrait__badge-value">{profile.status[1]}</div>
+  </div>
+</div>
+
+<style>
+  .portrait {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1;
+  }
+  .portrait :global(.portrait__shape) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: spin 60s linear infinite;
+  }
+  .portrait__photo {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-primary);
+    color: var(--color-primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(56px, 9vw, 104px);
+    font-weight: 800;
+    font-stretch: 125%;
+  }
+  .portrait__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .portrait__badge {
+    position: absolute;
+    right: -4%;
+    bottom: 8%;
+    padding: 14px 18px;
+    border-radius: 20px;
+    background: var(--color-inverse);
+    color: var(--color-inverse-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+  .portrait__badge-value {
+    color: var(--color-on-primary);
+  }
+  .portrait__badge-value::after {
+    content: '▍';
+    margin-left: 2px;
+    color: var(--color-inverse-accent);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+/** Organismo: "En qué estoy ahora" — tarjeta destacada + tarjetas de enfoque. */
+import SectionHeader from '../molecules/SectionHeader.astro';
+import HighlightCard from '../molecules/HighlightCard.astro';
+import FeatureCard from '../molecules/FeatureCard.astro';
+import StatCard from '../molecules/StatCard.astro';
+import { now, profile } from '../../data/profile';
+---
+
+<section id="ahora" class="section now" aria-labelledby="ahora-title">
+  <div class="container now__inner">
+    <SectionHeader
+      eyebrow="01 — Sobre mí"
+      title="En qué estoy ahora"
+      id="ahora-title"
+    />
+    <HighlightCard {...now.highlight} />
+    <div class="now__cards">
+      {now.cards.map((card) => <FeatureCard {...card} />)}
+      {
+        profile.yearsOfExperience && (
+          <StatCard
+            value={`${profile.yearsOfExperience}+`}
+            label="años construyendo software"
+          />
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .now {
+    padding-top: var(--space-5);
+  }
+  .now__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .now__inner > :global(.section-header) {
+    margin-bottom: var(--space-3);
+  }
+  /* Las tarjetas se reparten el ancho, haya 3 o 4 */
+  .now__cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+  .now__cards > :global(*) {
+    flex: 1 1 260px;
+  }
+</style>

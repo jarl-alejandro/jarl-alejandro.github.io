@@ -1,0 +1,66 @@
+---
+/** Organismo: panel oscuro con las notas del blog. */
+import SectionHeader from '../molecules/SectionHeader.astro';
+import NoteRow from '../molecules/NoteRow.astro';
+import { notes } from '../../data/profile';
+---
+
+<section id="blog" class="section" aria-labelledby="blog-title">
+  <div class="container blog reveal">
+    <div class="blog__intro">
+      <SectionHeader
+        eyebrow="04 — Blog"
+        title="Pensamientos en voz alta"
+        id="blog-title"
+        tone="inverse"
+      />
+      <p>Notas sobre backend, frontend y mi camino aprendiendo IA.</p>
+    </div>
+    <ul class="blog__list">
+      {
+        notes.map((note) => (
+          <NoteRow
+            href={`/notes/${note.slug}/`}
+            category={note.category}
+            title={note.title}
+            excerpt={note.excerpt}
+          />
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .blog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    padding: var(--space-9) var(--space-8);
+    border-radius: var(--radius-3xl);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+  }
+  .blog__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .blog__intro p {
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--color-on-inverse-variant);
+  }
+  .blog__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 600px) {
+    .blog {
+      padding: var(--space-8) var(--space-5);
+      border-radius: var(--radius-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+/** Átomo: rótulo monoespaciado sobre los títulos ("01 — Sobre mí"). */
+interface Props {
+  tone?: 'primary' | 'inverse' | 'inherit';
+}
+const { tone = 'primary' } = Astro.props;
+---
+
+<span class:list={['eyebrow', `eyebrow--${tone}`]}><slot /></span>
+
+<style>
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  .eyebrow--primary {
+    color: var(--color-primary);
+  }
+  .eyebrow--inverse {
+    color: var(--color-inverse-accent);
+  }
+  .eyebrow--inherit {
+    color: inherit;
+  }
+</style>

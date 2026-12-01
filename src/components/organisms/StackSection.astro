@@ -1,0 +1,62 @@
+---
+/** Organismo: panel con las tecnologías con las que trabajo. */
+import SectionHeader from '../molecules/SectionHeader.astro';
+import Chip from '../atoms/Chip.astro';
+import { stack } from '../../data/profile';
+---
+
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <div class="container stack reveal">
+    <div class="stack__header">
+      <SectionHeader
+        eyebrow="02 — Stack"
+        title="Con qué trabajo"
+        id="stack-title"
+      />
+    </div>
+    <ul class="stack__list" aria-label="Tecnologías">
+      {
+        stack.map((item) => (
+          <Chip
+            as="li"
+            size="lg"
+            variant={item.emphasis ?? 'surface'}
+            shape={item.emphasis ? 'rounded' : 'pill'}
+          >
+            {item.label}
+          </Chip>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7);
+    padding: var(--space-8);
+    border-radius: var(--radius-3xl);
+    background: var(--color-surface-container);
+  }
+  .stack__header {
+    flex: 1 1 280px;
+  }
+  .stack__list {
+    flex: 999 1 480px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .stack {
+      padding: var(--space-7) var(--space-5);
+      border-radius: var(--radius-2xl);
+    }
+  }
+</style>

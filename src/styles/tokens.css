@@ -1,0 +1,72 @@
+/*
+ * Design tokens — la capa más baja del sistema (antes de los átomos).
+ * Inspirado en Material 3 Expressive: paleta oliva, formas suaves, Roboto Flex.
+ */
+:root {
+  /* Color */
+  --color-bg: #f8f9ee;
+  --color-surface: #ffffff;
+  --color-surface-container: #edf0de;
+  --color-surface-border: #e3e7d0;
+  --color-on-surface: #1b1c15;
+  --color-on-surface-variant: #45483a;
+  --color-outline: #c5c8b4;
+  --color-outline-strong: #8a8e76;
+
+  --color-primary: #556b1e;
+  --color-primary-hover: #3b4c0e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d6e99b;
+  --color-on-primary-container: #1c2600;
+  --color-primary-soft: #f2f7da;
+
+  --color-inverse: #1b1c15;
+  --color-on-inverse: #f2f4e8;
+  --color-on-inverse-variant: #c9ccba;
+  --color-inverse-accent: #dceb7a;
+
+  /* Tipografía */
+  --font-sans: 'Roboto Flex Variable', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-h3: 26px;
+  --text-h2: clamp(34px, 4.2vw, 48px);
+  --text-h1: clamp(48px, 8vw, 104px);
+  --text-display: clamp(40px, 6vw, 72px);
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 28px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 56px;
+  --space-10: 80px;
+
+  /* Formas */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-2xl: 40px;
+  --radius-3xl: 48px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 24px;
+
+  /* Movimiento */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --duration-short: 0.2s;
+  --duration-medium: 0.4s;
+}

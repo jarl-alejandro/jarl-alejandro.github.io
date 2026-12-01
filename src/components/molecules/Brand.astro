@@ -1,0 +1,28 @@
+---
+/** Molécula: logo + nombre, enlaza al inicio. */
+import Logo from '../atoms/Logo.astro';
+import { profile } from '../../data/profile';
+---
+
+<a href="/" class="brand" aria-label={`${profile.name}, inicio`}>
+  <Logo />
+  <span class="brand__name">{profile.name}</span>
+</a>
+
+<style>
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: var(--color-on-surface);
+  }
+  .brand:hover {
+    color: var(--color-on-surface);
+  }
+  .brand__name {
+    font-weight: 700;
+    font-size: 18px;
+    font-stretch: 110%;
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+---
+
+<ArticleLayout
+  title="Rivora. Tu dinero, con dirección."
+  description="Una plataforma de finanzas personales para dar intención a cada decisión financiera."
+  kicker="Proyecto personal · Fintech"
+  lead="Una plataforma personal para pasar de registrar gastos a planificar con intención."
+  tags={['React', 'TypeScript', 'TanStack', 'Convex', 'Auth0']}
+  back={{ href: '/#proyectos', label: 'Volver a proyectos' }}
+  cta={{ href: '/#contacto', label: 'Hablemos del proyecto' }}
+>
+  <h2><span>01</span>El problema</h2>
+  <p>
+    Conocer los ingresos no siempre significa saber cuánto se puede gastar. Los
+    compromisos, las categorías de presupuesto y las metas de ahorro necesitan
+    convivir en una visión comprensible.
+  </p>
+  <h2><span>02</span>La solución</h2>
+  <p>
+    Rivora reúne presupuesto, movimientos y metas de ahorro. La intención es que
+    cada ingreso tenga un propósito y que registrar un gasto ayude a entender su
+    efecto en el plan mensual.
+  </p>
+  <h2><span>03</span>Las piezas</h2>
+  <p>
+    La interfaz usa React y TypeScript con TanStack. Convex soporta los datos y
+    las funciones de backend, mientras que Auth0 gestiona la autenticación. El
+    despliegue del frontend se ha trabajado con Vercel.
+  </p>
+  <h2><span>04</span>Lo construido</h2>
+  <p>
+    El proyecto incluye creación de categorías de presupuesto, registro de
+    aportes y creación de metas de ahorro con nombre y monto objetivo. Son
+    flujos pensados para que el usuario pueda empezar desde cero, no solo
+    recorrer un dashboard ya poblado.
+  </p>
+  <h2><span>05</span>Lo aprendido</h2>
+  <p>
+    Una interfaz no está completa si el estado vacío no ofrece el siguiente
+    paso. En Rivora, asegurar que se pueda crear la primera categoría y la
+    primera meta fue tan importante como mostrar los datos existentes.
+  </p>
+</ArticleLayout>

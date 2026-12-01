@@ -1,0 +1,23 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { notes } from '../../data/profile';
+
+export function getStaticPaths() {
+  return notes.map((note) => ({
+    params: { slug: note.slug },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+---
+
+<ArticleLayout
+  title={note.title}
+  description={note.excerpt}
+  kicker={`${note.category} · Nota de ingeniería`}
+  lead={note.excerpt}
+  back={{ href: '/#blog', label: 'Todas las notas' }}
+>
+  {note.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+</ArticleLayout>

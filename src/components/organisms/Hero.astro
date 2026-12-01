@@ -1,0 +1,105 @@
+---
+/** Organismo: presentación principal. */
+import Chip from '../atoms/Chip.astro';
+import Heading from '../atoms/Heading.astro';
+import Button from '../atoms/Button.astro';
+import Portrait from '../molecules/Portrait.astro';
+import { profile } from '../../data/profile';
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <div class="hero__chips">
+        <Chip variant="tonal" dot>{profile.role}</Chip>
+        <Chip variant="outline" icon="pin">{profile.location}</Chip>
+      </div>
+      <Heading level={1} id="hero-title">
+        Construyo software de punta a punta.
+      </Heading>
+      <p class="hero__lead">
+        Ingeniero full stack con <strong>Java Spring Boot</strong> y <strong
+          >Angular</strong
+        >. Hoy diseño microservicios resilientes para banca y me estoy formando
+        para ser <strong class="hero__accent">AI Engineer</strong>.
+      </p>
+      <div class="hero__actions">
+        <Button href="#proyectos" size="lg" icon="arrow-right">
+          Ver proyectos
+        </Button>
+        {
+          profile.cvUrl ? (
+            <Button
+              href={profile.cvUrl}
+              variant="tonal"
+              size="lg"
+              icon="download"
+              iconPosition="start"
+              download
+            >
+              Descargar CV
+            </Button>
+          ) : (
+            <Button
+              href="#contacto"
+              variant="tonal"
+              size="lg"
+              icon="mail"
+              iconPosition="start"
+            >
+              Escríbeme
+            </Button>
+          )
+        }
+      </div>
+    </div>
+    <div class="hero__visual">
+      <Portrait />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: var(--space-8) var(--gutter) 72px;
+  }
+  .hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-9);
+  }
+  .hero__copy {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .hero__chips,
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .hero__actions {
+    gap: var(--space-3);
+  }
+  .hero__lead {
+    max-width: 620px;
+    font-size: var(--text-xl);
+    line-height: 1.55;
+    color: var(--color-on-surface-variant);
+  }
+  .hero__lead strong {
+    color: var(--color-on-surface);
+  }
+  .hero__lead .hero__accent {
+    color: var(--color-primary);
+  }
+  .hero__visual {
+    flex: 1 1 340px;
+    display: flex;
+    justify-content: center;
+  }
+</style>

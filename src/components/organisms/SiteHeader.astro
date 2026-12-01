@@ -1,0 +1,157 @@
+---
+/** Organismo: barra de navegación en píldora. En móvil, el menú se despliega. */
+import Brand from '../molecules/Brand.astro';
+import Icon from '../atoms/Icon.astro';
+
+const links = [
+  { href: '/#ahora', label: 'Sobre mí' },
+  { href: '/#stack', label: 'Stack' },
+  { href: '/#proyectos', label: 'Proyectos' },
+  { href: '/#blog', label: 'Blog' },
+];
+---
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Principal" data-nav>
+    <Brand />
+    <button
+      class="nav__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-links"
+      aria-label="Abrir menú"
+      data-nav-toggle
+    >
+      <Icon name="menu" size={22} />
+    </button>
+    <ul class="nav__links" id="nav-links">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} class="nav__link">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="/#contacto" class="nav__cta">Contáctame</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    padding: 20px var(--gutter);
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 10px 10px 10px 14px;
+    border-radius: 32px;
+    background: var(--color-surface-container);
+  }
+  .nav__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .nav__link,
+  .nav__cta {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-size: 15px;
+    transition:
+      background var(--duration-short),
+      border-radius var(--duration-medium) var(--ease-emphasized);
+  }
+  .nav__link {
+    color: var(--color-on-surface-variant);
+    font-weight: 500;
+  }
+  .nav__link:hover,
+  .nav__link[aria-current] {
+    background: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  .nav__cta {
+    padding-inline: 22px;
+    background: var(--color-inverse);
+    color: var(--color-inverse-accent);
+    font-weight: 600;
+  }
+  .nav__cta:hover {
+    color: var(--color-inverse-accent);
+    border-radius: var(--radius-md);
+  }
+  .nav__toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  @media (max-width: 860px) {
+    .nav__toggle {
+      display: inline-flex;
+    }
+    .nav__links {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding: var(--space-2) 0 var(--space-1);
+    }
+    .nav[data-open] .nav__links {
+      display: flex;
+    }
+    .nav__link,
+    .nav__cta {
+      width: 100%;
+      font-size: var(--text-lg);
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+
+  function setOpen(open: boolean) {
+    if (!nav || !toggle) return;
+    nav.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  toggle?.addEventListener('click', () =>
+    setOpen(!nav?.hasAttribute('data-open')),
+  );
+  nav
+    ?.querySelectorAll('a[href*="#"]')
+    .forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav?.hasAttribute('data-open')) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+</script>
